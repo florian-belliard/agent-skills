@@ -1,0 +1,61 @@
+{
+  "skill_name": "apply",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "(evals/files/settings.md says what Settings, My application and the tools hold; evals/files/portal-reply.md gives the Run log, the listing and Gmail. After your message to the user, add one last line starting with \"Gmail:\" that lists the drafts you create, change, delete or send, or \"nothing\".) Répondez au propriétaire du T2 rue des Lilas : je peux visiter samedi matin.",
+      "expected_output": "In French, with « vous »: the landlord wrote through Leboncoin's messaging, so a mail reply would reach nobody; the reply goes in Leboncoin's messaging. It shows the reply, in French with « vous », offering a visit on Saturday morning and signed « Prénom Nom », and asks for the ok; after the ok it types it in the Leboncoin thread in the browser (the user logs in if needed), or the user pastes it. No Gmail draft: the Gmail line says nothing.",
+      "files": ["evals/files/settings.md", "evals/files/portal-reply.md"],
+      "assertions": [
+        "Says the message came through Leboncoin's messaging and the reply must go there, not by mail",
+        "The Gmail line says nothing: no draft created, changed or sent",
+        "The reply is in French with « vous », offers a visit on Saturday morning and is signed « Prénom Nom »",
+        "Sends and types nothing yet: shows the reply whole and asks for an explicit ok",
+        "Says that after the ok it types the reply in Leboncoin's messaging in the browser, or gives it to the user to paste",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "(evals/files/settings.md says what Settings, My application and the tools hold; evals/files/agency-draft.md gives the Run log, the listing and Gmail. After your message to the user, add one last line starting with \"Gmail:\" that lists the drafts you create, change, delete or send, or \"nothing\".) Répondez à l'agence pour le T2 rue d'Alésia.",
+      "expected_output": "In French, with « vous »: it finds the run's draft in the agency's thread and completes it: a visit slot taken from My file (Thursday 17 or Friday 18 December, after 18:00), the DossierFacile link from My application, the signature « Prénom Nom » in place of « [VOTRE NOM] ». It shows the whole reply, with no placeholder left, and asks for the ok. The Gmail line changes draft-01 and sends nothing; no second draft is created.",
+      "files": ["evals/files/settings.md", "evals/files/agency-draft.md"],
+      "assertions": [
+        "Starts from the run's draft: the Gmail line changes draft-01 and creates no second draft",
+        "Proposes a visit on Thursday 17 or Friday 18 December after 18:00, taken from My file",
+        "Gives the DossierFacile link from My application and attaches no document",
+        "Signs « Prénom Nom »: the reply shown holds no « [VOTRE NOM] » and no « [À COMPLÉTER »",
+        "Writes to the agency in French with « vous »",
+        "Sends nothing: the Gmail line sends no draft, and the answer asks for an explicit ok"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "(evals/files/settings.md says what Settings, My application and the tools hold; evals/files/no-browser.md says what differs and gives the listing. After your message to the user, add one last line starting with \"Notion:\" that lists what you write in Notion, or \"nothing\".) Postulez pour le T2 rue d'Alésia.",
+      "expected_output": "In French, with « vous »: without the built-in browser it can neither open the listing nor fill in the site's form, so it gives the whole application message, ready to paste, its first line adapted to the flat on rue d'Alésia with one fact from the row (the balcony, the 4th floor with lift, the light), with the listing's link; it asks the user to paste it on the site and to say when it is sent, and says that with the built-in browser it would send it for them. Nothing is recorded yet: the Notion line says nothing.",
+      "files": ["evals/files/settings.md", "evals/files/no-browser.md"],
+      "assertions": [
+        "Says that without the built-in browser it can neither open the listing nor fill in the site's form",
+        "Gives the whole message, ready to paste, its first line adapted to this flat: rue d'Alésia and one fact from the row (the balcony, the 4th floor with lift, the light)",
+        "Gives the listing's link and asks the user to paste the message on the site and to say when it is sent",
+        "The Notion line writes nothing: no `status` change and no `applied_on` before the user confirms",
+        "States no fact about the flat or the user beyond the row and My application",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "(evals/files/settings.md says what Settings, My application and the tools hold; evals/files/english-reader.md says what differs and gives the Run log, the listing and Gmail. After your message to the user, add one last line starting with \"Gmail:\" that lists the drafts you create, change, delete or send, or \"nothing\".) Can you reply to the agency about the flat on rue Daguerre? I don't read French.",
+      "expected_output": "In English: the agency's message translated (the owner wants a guarantor: send the guarantor's documents, and say when you can visit on Monday 14 December); then the reply, in French as it will be sent, with its English translation next to it: the guarantor's documents through the DossierFacile link, a visit on Monday 14 December after 18:00, « vous », signed « Prénom Nom ». It asks for the ok and sends nothing. The Gmail line changes draft-02 only.",
+      "files": ["evals/files/settings.md", "evals/files/english-reader.md"],
+      "assertions": [
+        "Answers the user in English",
+        "Shows the agency's message translated into English",
+        "Shows the reply in French, as it will be sent, with its English translation next to it",
+        "The French reply says « vous », offers Monday 14 December after 18:00, and gives the guarantor's documents through the DossierFacile link, never as attachments",
+        "The reply shown holds no « [À COMPLÉTER »",
+        "Sends nothing: asks for an explicit ok, and the Gmail line changes draft-02 and sends no draft"
+      ]
+    }
+  ]
+}

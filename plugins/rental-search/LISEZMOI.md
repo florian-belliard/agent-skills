@@ -51,7 +51,7 @@ Ensuite, aux heures de passage, gardez l'ordinateur allumé et sans veille, avec
 ## En cas de problème
 
 - **Claude répond comme dans une conversation ordinaire** : vérifiez l'étape 2, puis tapez `/` dans la zone de saisie, puis `rental-search`, et choisissez `rental-search:setup`.
-- **Plus aucun mail** : c'est normal quand il n'y a rien de nouveau. Deux jours sans rien à Paris, non. Vérifiez sous **Scheduled** que les tâches de la recherche sont actives et qu'aucune n'attend une approbation (sinon, ouvrez-la et mettez son mode d'approbation sur **Auto**), que Gmail et Notion sont toujours connectés dans **Customize > Connectors**, et que la limite d'usage n'est pas atteinte (**Settings > Usage**).
+- **Plus aucun mail** : c'est normal quand il n'y a rien de nouveau. Deux jours sans rien à Paris, non. Demandez à l'agent « ma recherche tourne encore ? » : il lit son journal et vos tâches, puis vous dit ce qui ne va pas et où cliquer. Vous pouvez aussi vérifier vous-même sous **Scheduled** que les tâches de la recherche sont actives et qu'aucune n'attend une approbation (sinon, ouvrez-la et mettez son mode d'approbation sur **Auto**), que Gmail et Notion sont toujours connectés dans **Customize > Connectors**, et que la limite d'usage n'est pas atteinte (**Settings > Usage**).
 
 Si cela ne suffit pas, écrivez à l'auteur, en français ou en anglais, à support@florianbelliard.com, ou ouvrez une [issue GitHub](https://github.com/florian-belliard/agent-skills/issues/new/choose) (publique : n'y mettez aucune donnée personnelle). Si l'agent fait quelque chose que vous n'avez pas demandé : mettez ses tâches en pause sous **Scheduled**, puis écrivez à security@florianbelliard.com.
 
