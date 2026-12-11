@@ -1,36 +1,89 @@
 name: Bug, idea or question
-description: Something that does not work as described, an idea, or a question about a plugin or a skill.
+description: Something that does not work as described, an idea, or a question about a plugin.
 body:
   - type: markdown
     attributes:
       value: |
+        Write in French or in English. Using `rental-search`? Its page lists the checks you can do alone: [If something does not work](https://github.com/florian-belliard/agent-skills/blob/main/plugins/rental-search/README.md#if-something-does-not-work).
+
         This issue is public. Keep personal data out of it: no address, phone number, email, Notion page or mailbox screenshot, yours or anyone else's. For something private, write to support@florianbelliard.com instead.
 
         A security problem never goes here: use **Report a security problem** on the previous page.
   - type: input
     id: plugin
     attributes:
-      label: Plugin or skill
-      description: For example `rental-search`, or `rental-search:run` for one skill.
+      label: Plugin
+      value: rental-search
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: What you were doing
+      options:
+        - Installing the plugin
+        - Setting it up (the first conversation)
+        - The scheduled runs (recap emails, Notion)
+        - Applying, or replying to an agency
+        - Changing the search (criteria, pause, run times)
+        - Something else
     validations:
       required: true
   - type: dropdown
     id: surface
     attributes:
-      label: Where you use it
+      label: Where you use Claude
       options:
-        - Claude desktop app (Cowork)
-        - claude.ai
+        - Claude desktop app
+        - claude.ai in a web browser
+        - Claude app on a phone
         - Claude Code
-        - Another agent
         - Not relevant
     validations:
       required: true
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Your computer
+      options:
+        - Mac
+        - Windows
+        - Linux
+        - Not relevant
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Your Claude plan
+      options:
+        - Pro
+        - Max
+        - Ultra
+        - Team or Enterprise
+        - Free
+        - I don't know
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Did the agent open the sites in the Claude app's built-in browser?
+      options:
+        - 'Yes'
+        - 'No'
+        - I don't know
+  - type: input
+    id: city
+    attributes:
+      label: City of your search
+      placeholder: Paris, Lyon…
+  - type: input
+    id: last-worked
+    attributes:
+      label: When it last worked
+      placeholder: never, yesterday at 18:00…
   - type: textarea
     id: details
     attributes:
       label: What happened, or what you would like
-      description: For a bug, what you asked, what the agent did, and what you expected instead.
+      description: For a bug, what you asked, what the agent did, and what you expected instead. Copy the agent's words if you can, without personal data.
     validations:
       required: true
   - type: checkboxes

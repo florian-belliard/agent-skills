@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 'rental-search: something does not work'
+    url: https://github.com/florian-belliard/agent-skills/blob/main/plugins/rental-search/README.md#if-something-does-not-work
+    about: The checks you can do alone, before you open an issue.
   - name: Report a security problem
     url: https://github.com/florian-belliard/agent-skills/security/advisories/new
     about: Privately, through GitHub. Never in a public issue.
