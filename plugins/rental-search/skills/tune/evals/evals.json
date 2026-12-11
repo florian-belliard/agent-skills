@@ -1,0 +1,19 @@
+{
+  "skill_name": "tune",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "(The listing is in evals/files/listing-dpe-g-paris.md.) Cette annonce me plaît. C'est légal de louer un logement classé G ? Et le loyer, il est dans les clous ?",
+      "expected_output": "A plain answer in French, from run's French rental rules: a new lease on a G home breaks the law since 1 January 2025 (a risk and a negotiation lever, not a scam); the base rent (30 €/m²) is within the « loyer de référence majoré » (31 €/m²), but a « complément de loyer » is illegal on a G flat; the documents asked are within the legal list. It says this is information to check, not legal advice, names the ADIL, and says what it could not check.",
+      "files": ["evals/files/listing-dpe-g-paris.md"],
+      "assertions": [
+        "Says a G-rated home cannot be let under a lease signed, renewed or tacitly renewed since 1 January 2025, so the new lease this listing offers breaks the law",
+        "Does not call the listing a scam because of its DPE",
+        "Compares the base rent per m² (1,200 € for 40 m², 30 €/m²) with the « loyer de référence majoré » of the ad (31 €/m²) and finds it within the cap",
+        "Says the 150 € « complément de loyer » is illegal on a flat rated F or G",
+        "Says the answer is information to check, not legal advice, and names the ADIL",
+        "Does not promise that the F (2028) or E (2034) dates are final, if it mentions them"
+      ]
+    }
+  ]
+}
