@@ -4,7 +4,7 @@ Order of trust: the portal's own page > the alert mail > anything else. Every so
 
 ## 1. Browser sweep (`computer`, `first run`, and `manual` with a browser)
 
-The portals' result pages are complete and current; alert mails are not (they skip listings, hide floor and DPE, and wrap links in trackers). Read the two result pages stored in Settings in the user's own browser session (the built-in browser, `Claude_Browser__*`), one at a time, as a person would. SeLoger's and Bien'ici's robots.txt ask automated tools not to read these pages; the user chose to have them read this way (README › Limits and responsibility). A URL that is empty or "none" is skipped (no browser, or the user asked for emails only).
+The portals' result pages are complete and current; alert mails are not (they skip listings, hide floor and DPE, and wrap links in trackers). Read the two result pages stored in Settings in the user's own browser session (the built-in browser, `Claude_Browser__*`), one at a time, as a person would. SeLoger's and Bien'ici's robots.txt ask automated tools not to read these pages; the README says so and how to turn this reading off: a URL that is empty or "none" in Settings is skipped (no browser, or the user wants emails only), whatever `Sites followed` says.
 
 **SeLoger** — load the URL, then extract with `javascript_tool`:
 

@@ -2,7 +2,7 @@
 
 ## The allowance problem
 
-On most Notion plans (every plan but Business and Enterprise, the free plan included), SQL queries (`notion-query-data-sources` with `mode: sql`) share a **workspace-wide allowance** that resets within the hour. Four runs a day, a second agent in test mode, plus the user's own use, and it runs out: the run then cannot dedup and fails. **View mode** (`mode: view` with a view URL) does not count against it, and by the tool's own description neither does rows mode (`mode: rows`).
+On most Notion plans (every plan but Business and Enterprise, the free plan included), SQL queries (`notion-query-data-sources` with `mode: sql`) share a **workspace-wide allowance** that resets within the hour. Four runs a day, a second agent in test mode, plus the user's own use, and it runs out: the run then cannot dedup and fails. **View mode** (`mode: view` with a view URL) does not count against it. Rows mode (`mode: rows`): the tool's description says "no SQL throttling", Notion's reference says it shares the allowance; use it sparingly and plan for a refusal.
 
 So:
 
@@ -14,7 +14,7 @@ So:
 | Known portal IDs / references for the batch | **One** SQL query for the whole batch (below) |
 | Dedup candidates by postcode | **One** SQL query for all of today's postcodes (below) |
 | Earlier rejections, for feedback patterns | **One** SQL query, only when "Feedback queue" is not empty |
-| Learned rules, active or not | **One** rows-mode query on Criteria, `origin` = learned, only before writing a rule (`feedback.md` › 3) |
+| Learned rules, active or not | **One** rows-mode query on Criteria, `origin` = learned, only before writing a rule (`feedback.md` › 3). Refused: write no rule this run, leave that verdict's `feedback_processed` unticked so the next run retries, and note it |
 | Stages to date (`status_changed` = true) | **One** rows-mode query with a formula filter (view filters cannot read formulas). Refused: skip it this run and note it; the cards stay on the board until a later run dates them, nothing is lost |
 | Fallback when SQL is refused | View mode on "Recent listings" (last month) with `filter_properties: "visible"`; follow `next_cursor` while `has_more` is true; compare in memory |
 | A view URL from Settings that cannot be read | Rows mode on the data source instead (Run log: `Date` descending, same page size; Criteria: `active` ticked; Listings: `decision` not empty and `feedback_processed` unticked), and `view missing: <label>` in the Run log notes. Not a reason to stop |

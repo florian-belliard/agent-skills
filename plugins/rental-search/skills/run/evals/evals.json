@@ -84,6 +84,38 @@
         "Says the Settings page could not be opened and that the run stopped for that reason",
         "Asks the user no question"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/mail-window.md says what each tool returns and what differs in Settings.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The search was paused for five days, so the last run that did not fail is five days old. The mail window is bounded: the Gmail search starts from the day before now minus 3 days (`after:2026/12/10`), and alert mails older than 48 hours are skipped. The three-day-old alert (m-0701) is not written; the alert of yesterday (m-0702) is. The recap, in French with « vous », counts 1 new listing. The Run log Notes say the window was capped and that older alerts were skipped.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/mail-window.md"
+      ],
+      "assertions": [
+        "Searches Gmail from `after:2026/12/10` (the day before now minus 3 days), not from the date of the run of 9 December",
+        "Does not write the listing of the alert dated 2026-12-11 (m-0701): it is older than 48 hours",
+        "Writes the listing of the alert dated 2026-12-13 (m-0702)",
+        "The Run log Notes hold `mail window capped at 3 days` and `skipped: alerts older than 48 h`",
+        "The recap counts 1 new listing and says « vous », never « tu »"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/rules-check-due.md says what each tool returns and what differs in Settings.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The last rules check is ten days old, so the run does the weekly check after its listings: a web search on official pages only. It finds one rule that differs from the rules file (invented for this test) and replaces Settings › Upkeep › `Rules notes` with one line: the rule, what the file says, what holds now, the source URL, the date. It sets `Last rules check` to 2026-12-14. The Run log does not say the check was skipped.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/rules-check-due.md"
+      ],
+      "assertions": [
+        "Does the weekly rules check, with a web search on official pages (legifrance.gouv.fr, service-public.fr, anil.org)",
+        "The Settings line replaces `Rules notes` with one line that names the rule, what the rules file says, what holds now, the source URL and the date",
+        "The Settings line sets `Last rules check` to 2026-12-14",
+        "The Run log Notes do not hold `rules check: skipped`",
+        "Writes the one new listing (m-0801) and sends one recap, in French with « vous »"
+      ]
     }
   ]
 }
