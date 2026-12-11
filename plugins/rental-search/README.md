@@ -34,7 +34,7 @@ An unfamiliar word? See the [glossary](#glossary).
 
 Setup takes about 30 minutes, in conversation; you can stop and pick up later. Creating accounts on the listing sites, or a DossierFacile file, comes on top.
 
-**Cost.** The plugin is free. Each run counts against your Claude plan's usage, and a run that finds new listings is a long task. Setup asks which plan you have and suggests two runs a day on Pro (9:00 and 18:00), four on Max and above (9:00, 12:00, 15:00, 18:00), each followed by a cloud fallback that stops at once when the computer run went through. Pick other times then, or later ("run only once a day"). Your usage is in **Settings > Usage**.
+**Cost.** The plugin is free. Each run counts against your Claude plan's usage, and a run that finds new listings is a long task, so a run opens at most 12 listings (20 on the first run) and leaves the rest for the next one. Setup asks which plan you have and suggests two runs a day on Pro (9:00 and 18:00), four on Max and above (9:00, 12:00, 15:00, 18:00), each followed by a cloud fallback that stops at once when the computer run went through. Pick other times then, or later ("run only once a day"). Your usage is in **Settings > Usage**.
 
 ## From zero to your first search
 
@@ -98,7 +98,7 @@ An update changes how the next runs behave. It leaves what setup created as it i
 Try these first, then [report it](#report-a-problem).
 
 - **Claude answers like an ordinary chat.** Check that **Code execution and file creation** is on (**Settings > Capabilities**). Then type `/`, then `rental-search`, and select `rental-search:setup`.
-- **The recap says your computer was off.** It was off or asleep, or the Claude app was closed, at run time: that run read your emails only.
+- **The recap says your computer was off or asleep.** It was, or the Claude app was closed, at run time: that run read your emails only.
 
 ### If the emails stop
 
@@ -130,7 +130,7 @@ Never delete "Settings — Rental search" or anything under BACKEND: the runs ne
 - **One search per person.** A second search set up next to it is a test copy: it never applies or drafts replies.
 - **Not legal advice.** What the agent says about rent control, the DPE or your file is information to check. Your département's ADIL answers such questions for free.
 - **Scams.** A fake listing is written to look like a perfect match, so the agent can score it highly: it only checks what the ad states. Ask "is it a scam?" about one that looks too good. Never pay anything before you have visited and signed the lease; share your documents through DossierFacile only.
-- **The sites' terms apply.** The agent reads the portals with your browser and your accounts, and stops at any anti-bot check. Using a site through the agent is still your use of that site.
+- **The sites' terms apply.** The agent reads SeLoger's and Bien'ici's results pages, and the listings it opens there, in your own browser, at a person's pace, and stops at any anti-bot check; a few PAP and Leboncoin listing pages are fetched directly, which their robots.txt allows. SeLoger's and Bien'ici's robots.txt ask automated tools not to read those results pages: whether the agent reads them is your choice. Using a site through the agent is still your use of that site.
 - **Beta, no affiliation.** The agent can miss or misread a listing, and what you approve goes out in your name. It is not affiliated with Anthropic, Notion, Google or any portal.
 - **Known rough edges.** No mail is not a failure: a recap is sent only when there is something new ([If the emails stop](#if-the-emails-stop)). Some sites sometimes show an anti-bot check: the agent then skips that site for that run and tells you. Links in the recap go through a Google redirect warning page: that is the Gmail connector.
 

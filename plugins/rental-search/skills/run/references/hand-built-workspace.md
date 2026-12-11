@@ -21,7 +21,7 @@ Example, an older workspace with English names:
   "dpe": {"unknown": "Unknown"},
   "rent_cap": {"within": "Within cap", "over": "Over cap", "unknown": "Not checkable"},
   "type": {"dealbreaker": "Éliminatoire", "must": "Prioritaire", "nice": "Souhaité", "bonus": "Bonus"},
-  "origin": {"declared": "Déclaré", "learned": "Appris de tes retours"}},
+  "origin": {"declared": "Déclaré", "learned": "Appris de vos retours"}},
  "criteria": {"title": "Critère", "type": "Type", "weight": "Poids", "category": "Catégorie",
   "detail": "Détail", "active": "Actif", "origin": "Origine", "evidence": "Preuve"},
  "run_log": {"name": "Run log", "browser_source": "Direct pull", "agency_source": null,

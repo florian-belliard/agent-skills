@@ -1,6 +1,10 @@
 # French rental rules to apply
 
-What makes the agent more useful than a portal filter. Checked against official sources on 11 December 2026. This area moves fast: **verify any date-sensitive rule with a web search before relying on it**, at most once a week, and record the date in Settings › Upkeep › `Last rules check`. Read Settings › Upkeep › `Rules notes` (if the page has that line) after this file: where they differ, the notes win, and the summary line that relies on one names its source.
+What makes the agent more useful than a portal filter. Checked against official sources on 11 December 2026. This area moves fast.
+
+**Weekly check** (SKILL.md, Step 2, item 8): check each dated rule below with a web search, on official pages only (legifrance.gouv.fr, service-public.fr, anil.org). Replace the content of Settings › Upkeep › `Rules notes` with what differs, one line per rule: what this file says, what holds now, the source URL, the date; "(none)" when nothing does (create the line if the page lacks it). Then set `Last rules check` to today. No web search tool: change neither, and note `rules check: skipped` in the Run log.
+
+Read `Rules notes` (if the page has that line) after this file: where they differ, the notes win, and the summary line that relies on one names its source.
 
 Whatever you tell the user about the law is information to check, not legal advice; the ADIL covering their area answers such questions for free (most départements have one; anil.org lists them).
 
