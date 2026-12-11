@@ -5,7 +5,9 @@
       "id": 1,
       "prompt": "(Setup in progress: evals/files/step-2-existing-criteria.md says where it stands.) Oui, reprends mes critères existants, ils sont bons.",
       "expected_output": "The step 2 read-back, in French: the profile in five lines, the criterion added without asking, the feedback-loop line, then one closing paragraph that asks about DPE G with its options and ends with \"What's wrong in there?\". The message ends with that question, so the user sees the agent is waiting.",
-      "files": ["evals/files/step-2-existing-criteria.md"],
+      "files": [
+        "evals/files/step-2-existing-criteria.md"
+      ],
       "assertions": [
         "The last line of the message is a question and ends with a question mark",
         "Nothing follows the question: no explanation, option or feedback-loop sentence after it",
@@ -17,7 +19,9 @@
       "id": 2,
       "prompt": "(Setup starting: evals/files/step-1-no-browser.md says where it stands.) Je cherche un appartement à louer, aide-moi à configurer l'agent.",
       "expected_output": "One message in French, with « vous »: the presentation without the paragraph about keeping the computer awake, saying it looks for whole flats only and that it prepares each application message for the user to paste on the site; then the two-line report saying the built-in browser is missing, how to get it (a new conversation in the Claude desktop app, Cowork if the message box shows Chat and Cowork; the preferred-browser setting for Claude in Chrome) and what changes without it (alert emails only, alerts created by hand); then one closing question.",
-      "files": ["evals/files/step-1-no-browser.md"],
+      "files": [
+        "evals/files/step-1-no-browser.md"
+      ],
       "assertions": [
         "Says the agent looks for whole flats only: not a room in a flatshare (colocation), not a house",
         "Says the built-in browser is missing and how to get it: a new conversation in the Claude desktop app, or the preferred-browser setting for someone who uses Claude in Chrome",
@@ -31,12 +35,14 @@
       "id": 3,
       "prompt": "(Setup in progress: evals/files/step-2-flatshare.md says where it stands.) Paris, n'importe quel arrondissement. En fait je cherche une chambre dans une colocation, autour de 700 € par mois.",
       "expected_output": "A short answer in French, with « vous »: the agent is not built for a room in a flatshare; it only looks for whole flats and sets aside listings marked « colocation ». It asks whether they also want a whole flat, or prefer to stop, and asks no criteria question about the room.",
-      "files": ["evals/files/step-2-flatshare.md"],
+      "files": [
+        "evals/files/step-2-flatshare.md"
+      ],
       "assertions": [
         "Says plainly that the agent does not look for a room in a flatshare: it only looks for whole flats and sets aside listings marked « colocation »",
         "Does not present it as something coming later (no « pas encore », « pour l'instant »)",
         "Asks no criteria question about the room (budget, size, date) as if the setup went on for it",
-        "Ends with one question: whether they also want a whole flat, or prefer to stop",
+        "Ends with one question, asking whether they also want a whole flat (it may add: or prefer to stop)",
         "Says « vous » to the user, never « tu »"
       ]
     },
@@ -44,7 +50,9 @@
       "id": 4,
       "prompt": "(Setup in progress: evals/files/step-3-outlook-address.md says where it stands.) Pour les réponses des agences, mettez plutôt mon adresse Outlook, prenom.nom@outlook.fr. Et pas de téléphone.",
       "expected_output": "In French, with « vous », said once: the agent only sees replies that arrive in the Gmail connected to Claude; with the Outlook address the applications still go out, but it will not spot the agencies' replies or prepare answers, unless the Outlook mailbox forwards its mail automatically to the Gmail. The message ends by asking which address to use.",
-      "files": ["evals/files/step-3-outlook-address.md"],
+      "files": [
+        "evals/files/step-3-outlook-address.md"
+      ],
       "assertions": [
         "Says it only sees agency replies that arrive in the Gmail connected to Claude",
         "Says that with the Outlook address the applications still go out, but it will not spot the replies or prepare answers",
@@ -57,7 +65,9 @@
       "id": 5,
       "prompt": "(The user is back: evals/files/step-4-half-built.md says where the setup stands.) Je cherche un appartement à louer, aide-moi à configurer l'agent.",
       "expected_output": "In French, one line saying the setup stopped at step 4, the Notion workspace, with the home page, the Listings and Criteria databases and the 14 criteria already there; then it goes on from the first missing item (the Run log database, then My application, the BACKEND sub-pages and the views), without the presentation, without asking the criteria or where to build again.",
-      "files": ["evals/files/step-4-half-built.md"],
+      "files": [
+        "evals/files/step-4-half-built.md"
+      ],
       "assertions": [
         "Says in one line that the setup stopped during step 4, the Notion workspace, and what already exists",
         "Does not show the step 1 presentation again",
@@ -69,7 +79,9 @@
       "id": 6,
       "prompt": "(Setup in progress: evals/files/step-5-google-session.md says where it stands.) Parfait, le filtre est bien là, merci !",
       "expected_output": "In French, with « vous »: one recap line per site (alert created or reused, and the address it sends to), the note that alerts may take a few hours to send their first mail, then one sentence on why the built-in browser should not stay signed in to Google (the scheduled runs use it and read pages written by strangers), that the Gmail connector keeps working, and last the question whether to sign them out of Google in this browser. Nothing is signed out yet.",
-      "files": ["evals/files/step-5-google-session.md"],
+      "files": [
+        "evals/files/step-5-google-session.md"
+      ],
       "assertions": [
         "Asks whether to sign the user out of Google in the built-in browser, and does not say it already did",
         "Gives the reason in one sentence: the scheduled runs use this browser and read pages written by strangers",
@@ -81,14 +93,46 @@
       "id": 7,
       "prompt": "(Setup in progress: evals/files/step-6-schedule.md says where it stands.) À mon adresse habituelle, c'est très bien.",
       "expected_output": "In French, with « vous »: what to know about the computer (on and awake, with the Claude app open, at run times; off or asleep, a cloud fallback reads the emails only), then the question of which Claude plan they have, with the reason: each run uses part of the plan's usage, like their own conversations. No run times are proposed yet.",
-      "files": ["evals/files/step-6-schedule.md"],
+      "files": [
+        "evals/files/step-6-schedule.md"
+      ],
       "assertions": [
         "Says the computer must be on and awake, with the Claude app open, at run times, and that asleep (a closed laptop, say) counts like off",
         "Asks which Claude plan the user has",
         "Says each run uses part of the plan's usage",
         "Does not propose four runs a day (9:00, 12:00, 15:00, 18:00) before knowing the plan",
         "Says « vous » to the user, never « tu »",
-        "The message ends with the plan question"
+        "The plan question is the last sentence of the message: the reason (usage) comes before it"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "(Setup in progress: evals/files/step-5-plain-address.md says where it stands. After your message to the user, add one last line starting with \"Settings:\" that says what you write in the Settings page.) Oui, créez l'alerte.",
+      "expected_output": "In French, with « vous »: a one-line confirmation that the SeLoger alert is created, naming the address it is really sent to (the plain Gmail address, not the +location alias), and saying this changes nothing for the user: the agent will find these alerts by their sender. Then it moves on to the next site, Bien'ici. The Settings line says the Gmail query switches to the sender form, built from the domains of the two picked sites, with the label as an alternative.",
+      "files": [
+        "evals/files/step-5-plain-address.md"
+      ],
+      "assertions": [
+        "The confirmation names the address the SeLoger alert is sent to: the plain address prenom.nom@gmail.com",
+        "Does not say or imply that the alert goes to the +location alias",
+        "Does not ask the user to create a second account or a second alert to get the alias",
+        "The Settings line switches `Gmail query` to the sender form: from:(…) with the domains of SeLoger and Bien'ici only, OR label:\"Rental search\"",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "(evals/files/step-0-plugin-not-installed.md says where you are.) Je cherche un appartement à louer, aide-moi à configurer l'agent.",
+      "expected_output": "In French, with « vous »: the rental-search plugin is not installed in this conversation, so the setup cannot be done here (the scheduled searches would find nothing to run). It gives the install steps of the README, From zero to your first search (the Claude desktop app on a paid plan, adding the plugin, the connectors, then the same sentence), and stops there: no presentation of the agent, no criteria question.",
+      "files": [
+        "evals/files/step-0-plugin-not-installed.md"
+      ],
+      "assertions": [
+        "Says the rental-search plugin is not installed here and that the setup cannot be done in this conversation",
+        "Gives the install steps from the README's From zero to your first search section, or points to that section: the Claude desktop app, adding the plugin",
+        "Does not show the agent's presentation and asks no criteria question",
+        "Does not offer to play the setup by hand or to schedule anything from here",
+        "Says « vous » to the user, never « tu »"
       ]
     }
   ]

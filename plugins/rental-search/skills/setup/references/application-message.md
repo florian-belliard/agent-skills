@@ -11,9 +11,9 @@ Before question 1, say once: "I'll note your answers in your own Notion, on a pa
 1. "Are you applying alone, as a couple, or as a group renting the whole flat together?"
 2. "What's your work situation (and the other person's, if there is one)? Permanent contract, civil servant, self-employed, student… Still in a probation period?"
 3. "Is the household's net income at least 3 times the rent you're aiming for?" Accept yes / no / roughly. **Do not ask for the amount.** If they volunteer it, ask whether they want it written in their applications before storing it.
-4. "Do you have one or more guarantors? In France? Have you thought of Visale (free) or a paid guarantee like GarantMe?"
+4. "Do you have one or more guarantors? In France? Have you thought of Visale (free; open to under-30s and, past 30, to a few cases only: visale.fr says if you qualify) or a paid guarantee like GarantMe?"
 5. "Do you have a DossierFacile?" If not, recommend it in two lines:
-   > "It's the State's free rental file: your supporting documents, verified, in a single link. Landlords answer complete files first, and one listing in two is already gone when you open it. You can make it here: https://www.dossierfacile.logement.gouv.fr"
+   > "It's the State's free rental file: your supporting documents, verified, in a single link. Landlords answer complete files first. You can make it here: https://www.dossierfacile.logement.gouv.fr"
    They can continue without it; add the link to the message later.
 6. "When are you free for visits?" (e.g. "evenings and weekends", "at very short notice")
 7. **Contact details for applications:**

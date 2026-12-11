@@ -7,12 +7,12 @@ Goal: the agent runs on its own, from the person's computer when it is awake, fr
 Say the quoted sentences in the user's language.
 
 1. "Which address should I send the recap to?" Default: their main email. Store it in Settings › Digest › `Sent to`.
-2. First say what is in "What to say about the computer" (below). Then: "Which Claude plan do you have: Pro, Max or another? Each run uses part of its usage, like your own conversations." Pro, another or not sure: two runs, 9:00 and 18:00; Max or Ultra: four, 9:00, 12:00, 15:00, 18:00. "I'll run the search at <those times>. Other times?" Update the number of runs and the hours in the home page callout.
+2. First say what is in "What to say about the computer" (below). Then: "Each run uses part of your Claude plan's usage, like your own conversations. Which plan do you have: Pro, Max or another?" Pro, another or not sure: two runs, 9:00 and 18:00; Max or Ultra: four, 9:00, 12:00, 15:00, 18:00. "I'll run the search at <those times>. Other times?" Update the number of runs and the hours in the home page callout.
 3. Their time zone: take it from the city (Europe/Paris for France) unless they say otherwise. Store it in Settings › User › `Time zone`.
 
 ## Create the scheduled tasks
 
-Use the scheduled-task tools (`create_trigger`): read their current schema and follow their guidance on cron minutes and jitter. Before creating one, read Settings › Runs and, if the tools list tasks, look for a "Rental search — …" task: reuse it, never create a second pair. Store each task id in Settings › Runs as soon as it exists.
+Use the scheduled-task tools (`create_trigger`): read their current schema and follow their guidance on cron minutes and jitter. Before creating one, look for this search's own task: an id already in Settings › Runs, or, if the tools list tasks, a task with exactly the name below (" (test)" included in test mode). Reuse it, never create a second pair. A test copy never reuses the tasks of the search it sits next to. Store each task id in Settings › Runs as soon as it exists.
 
 | | Task 1 — on the computer | Task 2 — cloud fallback |
 |---|---|---|
