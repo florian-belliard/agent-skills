@@ -4,6 +4,9 @@ Plugins and Agent Skills by Florian Belliard, free to install and to adapt (MIT)
 
 **Looking for a flat to rent in France?** This repository hosts [`rental-search`](plugins/rental-search/README.md), a free plugin for Claude (beta). Several times a day it reads the new listings, keeps those that match your criteria, files them in Notion and emails you a recap. It prepares your applications, and nothing goes to an agency or a landlord without your ok. It looks for whole flats: not a room in a flatshare, not a house.
 
+> [!WARNING]
+> **Beta, tested by its author only**, on his own Claude account and computer: it may well not work on yours. If something breaks, or if you have any feedback, [tell him](https://github.com/florian-belliard/agent-skills/issues/new/choose), in French or in English.
+
 You need a computer with the Claude desktop app ([download](https://claude.com/download)), a paid Claude plan (it does not work with ChatGPT, nor on Claude's free plan), a Gmail address and a free Notion account. **[Install and start](plugins/rental-search/README.md)** · En français : [démarrage rapide](plugins/rental-search/LISEZMOI.md)
 
 The rest of this page is for other plugins and for contributors.
