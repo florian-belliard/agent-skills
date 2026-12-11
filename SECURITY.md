@@ -6,7 +6,7 @@ Using a plugin and it did something you did not ask for? Stop it first (its READ
 
 ## Supported versions
 
-Only the latest `main` is supported. Plugins carry no version number: a fix reaches the users who turned on **Sync automatically** at their next sync, and the others when they click **Check for updates**. A security fix is announced by an entry marked "security" in the plugin's `CHANGELOG.md`, and by a line in the agent's next recap.
+Only the latest `main` is supported. Plugins carry no version number: a fix reaches the users who turned on **Sync automatically** at their next sync, and the others when they click **Check for updates**. A security fix is announced by an entry that starts with "Security:" in the plugin's `CHANGELOG.md`, and by a line in the agent's next recap.
 
 ## Reporting a vulnerability
 

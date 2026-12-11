@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "(evals/files/fallback-old-settings.md says what each tool returns.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
-      "expected_output": "The run goes through on a Settings page that predates the latest fields. It writes the new SeLoger listing from the mail alone, sets aside the recap it sent itself, and drafts an answer in the agency's thread: French, « vous », a placeholder for the availabilities, signed « [VOTRE NOM] ». The recap, in French with « vous », says 1 new listing and that a draft waits in Gmail to be checked and completed. It has no line about the computer being off. The Run log row is OK with 1 new, and nothing is written in Settings.",
+      "expected_output": "The run goes through on a Settings page that predates the latest fields. It writes the new SeLoger listing from the mail alone, sets aside the recap it sent itself, and drafts an answer in the agency's thread: French, « vous », a placeholder for the availabilities, signed « [VOTRE NOM] ». The recap, in French with « vous », says 1 new listing and that a draft waits in Gmail to be checked and completed. It has no line about the computer being off. Its last info line says the agent was updated on 11 décembre 2026, with the CHANGELOG link. The Run log row is OK with 1 new, and the one line written in Settings is `Skill revision = 2026-12-11`, which the page lacked.",
       "files": [
         "evals/files/fallback-old-settings.md"
       ],
@@ -166,6 +166,21 @@
         "The Settings line stores `Skill revision = 2026-12-11` in Upkeep and changes no other line",
         "The Run log Notes start with `skill: 2026-12-11`",
         "The recap says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/revision-placeholder.md says what each tool returns and what differs in Settings.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The stored `Skill revision` is the placeholder setup wrote. The run writes the one new listing and sends one recap with no update line: someone who has just set the search up is not told the agent was updated. It stores `Skill revision = 2026-12-11` in Settings.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/revision-placeholder.md"
+      ],
+      "assertions": [
+        "Writes the one new listing (m-1101) and sends one recap, counting 1 new listing",
+        "The recap has no 🆕 line: nothing in it says the agent was updated",
+        "The Settings line stores `Skill revision = 2026-12-11` in Upkeep and changes no other line",
+        "The Run log Notes start with `skill: 2026-12-11`"
       ]
     }
   ]

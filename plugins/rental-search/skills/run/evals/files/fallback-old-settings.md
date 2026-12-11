@@ -7,7 +7,7 @@ No connector is available: this file gives what each tool returns. The clock (`d
 - Search: Alert address = prenom.nom+location@gmail.com · Application email = prenom.nom@gmail.com · Gmail query = (deliveredto:prenom.nom+location@gmail.com OR to:prenom.nom+location@gmail.com OR label:"Rental search") · Human mail query = (to:prenom.nom@gmail.com -from:(noreply OR no-reply OR alerte OR alertes OR newsletter OR notification) (visite OR dossier OR candidature OR appartement OR logement OR annonce)) OR (from:(seloger.com OR bienici.com) subject:(message OR répondu OR écrit)), **without `-in:sent`** · Sites followed = SeLoger, Bien'ici · SeLoger search URL = (empty) · Bien'ici search URL = (empty) · Agency sites read directly = none.
 - Digest: Sent to = prenom.nom@gmail.com · Test mode = no.
 - Runs: Times = 9:00, 18:00 · Computer task = none · Fallback task = trig_0000000fallback.
-- Upkeep: Last rules check = 2026-12-12. **No `Rules learned`, `Rules notes` or `Silent alerts warned` line.**
+- Upkeep: Last rules check = 2026-12-12. **No `Rules learned`, `Rules notes`, `Silent alerts warned` or `Skill revision` line.**
 - Workspace, Views and Schema are complete, with the French names of setup's `notion-workspace.md`. Every view answers.
 
 ## Notion

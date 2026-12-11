@@ -240,7 +240,7 @@ Every criteria page gets the database's icon, `icons/target_red`, the learned on
 | Sources | multi-select: `Browser` (brown), SeLoger (blue), Bien'ici (green), Leboncoin (orange), PAP (yellow), Figaro Immo (default), Gens de Confiance (red), Agency (brown), `Agency sites` (gray) |
 | Seen | number |
 | New | number |
-| Notes | text — starts with `emails read: N` (alert mails only), ends with `seen-ids: …` (see `run`) |
+| Notes | text — starts with `skill: <revision>`, then `emails read: N` (alert mails only), ends with `seen-ids: …` (see `run`) |
 
 ## Views
 
