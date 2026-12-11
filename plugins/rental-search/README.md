@@ -1,12 +1,13 @@
 # rental-search: your rental search agent (beta)
 
+> [!WARNING]
+> **Beta, tested by its author only.** This agent has run end to end on one setup: the author's own Claude account and computer (a Mac). It may well not work on yours. If something breaks, or if you have any feedback, tell him, in French or in English: [open an issue](https://github.com/florian-belliard/agent-skills/issues/new/choose) or write to support@florianbelliard.com. He answers on a best-effort basis.
+
 **En français :** [démarrage rapide (LISEZMOI.md)](LISEZMOI.md).
 
 An agent that looks for a flat to rent for you, in France, optimised for Paris. It works from the Claude desktop app on your computer, on a paid Claude plan, with Notion and Gmail.
 
 **For** a whole flat to rent in France, alone, as a couple or as a group renting it together. **Not for** a room in a flatshare (« colocation »), a house, buying, or another country. **Only in Claude, on a paid plan**: it relies on Claude's scheduled tasks, connectors and built-in browser, so it does not run in ChatGPT or another assistant, nor on Claude's free plan.
-
-**Status.** Beta, tested end to end on one setup only: the author's own Claude account and computer (a Mac). A different setup may hit something he never saw. When something does not work, tell him, in French or in English: [open an issue](https://github.com/florian-belliard/agent-skills/issues/new/choose) or write to support@florianbelliard.com. He answers on a best-effort basis.
 
 **Keep your computer awake, with the Claude app open, at run times.** That is when the agent opens the browser and does its best work. A computer that is off or asleep (a laptop with its lid closed, or left unused until it sleeps) gets a fallback instead, which runs in the cloud on your emails only: it still works, but sees fewer listings and less detail.
 

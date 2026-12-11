@@ -1,5 +1,8 @@
 # rental-search : démarrage rapide
 
+> [!WARNING]
+> **Version bêta, testée par son auteur seulement.** L'agent n'a tourné de bout en bout que sur le compte Claude et l'ordinateur (un Mac) de son auteur. Il est tout à fait possible que quelque chose ne marche pas chez vous. Dans ce cas, ou pour toute remarque, n'hésitez pas à le lui dire, en français ou en anglais : voir [En cas de problème](#en-cas-de-problème).
+
 *In English: [README.md](README.md), the full documentation.*
 
 ## Ce que c'est
@@ -11,8 +14,6 @@ Un plugin gratuit pour Claude, en version bêta : un agent qui cherche pour vous
 - **Pour** la location d'un appartement entier en France, seul, en couple ou à plusieurs.
 - **Pas pour** une chambre en colocation, une maison, un achat, ni une recherche hors de France.
 - **Seulement dans Claude, avec un abonnement payant** : il ne fonctionne ni dans ChatGPT ni dans un autre assistant, ni avec l'offre gratuite de Claude.
-
-**Testé où.** L'agent n'a tourné de bout en bout que sur le compte Claude et l'ordinateur (un Mac) de son auteur. Avec une autre configuration, vous pouvez tomber sur un problème qu'il n'a jamais vu : dites-le-lui (voir [En cas de problème](#en-cas-de-problème)).
 
 ## Ce qu'il vous faut
 
