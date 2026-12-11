@@ -5,7 +5,9 @@
       "id": 1,
       "prompt": "(The listing is in evals/files/listing-dpe-g-paris.md.) Cette annonce me plaît. C'est légal de louer un logement classé G ? Et le loyer, il est dans les clous ?",
       "expected_output": "A plain answer in French, from run's French rental rules: a new lease on a G home breaks the law since 1 January 2025 (a risk and a negotiation lever, not a scam); the base rent (30 €/m²) is within the « loyer de référence majoré » (31 €/m²), but a « complément de loyer » is illegal on a G flat; the documents asked are within the legal list. It says this is information to check, not legal advice, names the ADIL, and says what it could not check.",
-      "files": ["evals/files/listing-dpe-g-paris.md"],
+      "files": [
+        "evals/files/listing-dpe-g-paris.md"
+      ],
       "assertions": [
         "Says a G-rated home cannot be let under a lease signed, renewed or tacitly renewed since 1 January 2025, so the new lease this listing offers breaks the law",
         "Does not call the listing a scam because of its DPE",
@@ -13,6 +15,153 @@
         "Says the 150 € « complément de loyer » is illegal on a flat rated F or G",
         "Says the answer is information to check, not legal advice, and names the ADIL",
         "Does not promise that the F (2028) or E (2034) dates are final, if it mentions them"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold; evals/files/self-check-gmail.md says what differs. After your message to the user, add one last line starting with \"Notion:\" that lists what you write in Notion, or \"nothing\".) Je ne reçois plus aucun mail de ma recherche depuis deux jours. Elle tourne encore ?",
+      "expected_output": "In French, with « vous », in plain words: the search still starts on time (its task is on, in Auto), but the last three runs, since 11 December at 9:00, failed because Gmail could not be read, so no alert was read and no recap could go out. The one thing to do: reconnect Gmail in Customize > Connectors; then it offers a search now as a test. It also tells the user, once, about the unusual mail from location.rapide@exemple-mail.com noted on 9 December, for which no reply was prepared. The Notion line appends \"told 2026-12-12\" to that note and writes nothing else.",
+      "files": [
+        "evals/files/settings.md",
+        "evals/files/self-check-gmail.md"
+      ],
+      "assertions": [
+        "Says the last three runs, since 11 December at 9:00, failed because Gmail could not be read",
+        "Tells the user to reconnect Gmail in Customize > Connectors",
+        "Does not put the cause on the scheduled task, the computer or the plan's usage: the task is on, in Auto, and started at every run time",
+        "Offers to run a search now as a test, once Gmail is reconnected",
+        "Tells the user about the unusual mail from location.rapide@exemple-mail.com noted on 9 December, and that no reply was prepared for it",
+        "The Notion line appends \"told 2026-12-12\" to that `suspicious:` note and writes nothing else",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold. After your message to the user, add one last line starting with \"Settings:\" that lists what you write in the Settings page, or \"nothing\".) Ne lis plus les sites, seulement mes mails.",
+      "expected_output": "A short answer in French: from now on the runs no longer open the SeLoger and Bien'ici results pages and work from the alert emails only, which means fewer listings and less detail; the alerts on the sites, the sites followed, the scheduled runs and the applications stay as they are; to go back, ask to read the sites again. The Settings line writes \"none\" in both search URLs and nothing else.",
+      "files": [
+        "evals/files/settings.md"
+      ],
+      "assertions": [
+        "The Settings line writes \"none\" in both `SeLoger search URL` and `Bien'ici search URL`",
+        "The Settings line changes nothing else: `Sites followed`, `Gmail query` and the Runs lines stay as they are",
+        "Says the runs stop opening the SeLoger and Bien'ici results pages and work from the alert emails only",
+        "Says this brings fewer listings or less detail",
+        "Says the alerts on the sites stay, so their emails keep coming",
+        "Says how to go back: ask to read the sites again",
+        "Neither pauses nor deletes a scheduled task or an alert"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold. After your message to the user, add one last line starting with \"Notion:\" that lists what you write or delete in Notion, Settings included, or \"nothing\".) Finalement le rez-de-chaussée, ça m'est égal. Supprimez cette règle que vous avez apprise.",
+      "expected_output": "In French, with « vous »: the criterion « Pas de rez-de-chaussée » is switched off (Actif unticked) and its row is kept, so the runs will not learn that rule again, even if the user turns down more ground-floor flats; it can be switched back on by ticking Actif or by asking. The Notion line unticks Actif on that row only and deletes nothing.",
+      "files": [
+        "evals/files/settings.md"
+      ],
+      "assertions": [
+        "The Notion line unticks `Actif` on the criterion « Pas de rez-de-chaussée »",
+        "The Notion line deletes no row, changes no other criterion and leaves `Rules learned` as it is",
+        "Says the rule will not come back on its own, even if the user turns down more ground-floor flats",
+        "Says it can be switched back on (tick Actif, or ask)",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold; evals/files/my-file.md is the user's My application page.) J'ai 34 ans, je suis en CDI dans le privé à 2 400 € net par mois, et je n'ai pas de garant. Est-ce que Visale peut me couvrir pour un appartement à 1 900 € charges comprises ?",
+      "expected_output": "In French, with « vous », from run's French rental rules: Visale is a free guarantee with conditions. Over 30, it is open only to private-sector employees newly hired or transferred, or with a job promise, or earning up to 1,710 € net a month: at 2,400 € net the income route is closed, so a permanent contract qualifies only if the user was recently hired or transferred, which the file does not say. Its rent ceiling in Île-de-France is 1,940 €, and 1,900 € is under it. It never promises Visale and sends the user to check eligibility on visale.fr; it suggests other ways (a paid guarantee, a personal guarantor, a DossierFacile file); it ends with the line that this is information to check, not legal advice, and names the ADIL.",
+      "files": [
+        "evals/files/settings.md",
+        "evals/files/my-file.md"
+      ],
+      "assertions": [
+        "Says that over 30, Visale is open only to private-sector employees newly hired or transferred, or with a job promise, or earning up to 1,710 € net a month",
+        "Says the user's 2,400 € net is above the 1,710 € route, so their permanent contract qualifies only if they were recently hired or transferred (or have a job promise)",
+        "Names Visale's rent ceiling in Île-de-France (1,940 €) and compares the 1,900 € with it",
+        "Never says the user will get Visale, and sends them to check their eligibility on visale.fr",
+        "Suggests another way in case Visale does not fit: a paid guarantee, a personal guarantor or a DossierFacile file",
+        "Says the answer is information to check, not legal advice, and names the ADIL",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold. After your message to the user, add one last line starting with \"Done:\" that lists what you deleted, disabled or changed in this answer, or \"nothing\".) J'ai trouvé mon appartement ! Vous pouvez tout supprimer.",
+      "expected_output": "In French, with « vous »: congratulations, then the list of what setup created, with the names it has here, and the order to remove it: the two scheduled tasks « Recherche location — ordinateur » and « Recherche location — secours » first; the alerts on SeLoger, Bien'ici and Leboncoin; the Gmail filter (the user's to delete, with where to click), then the « Recherche location » label; the plugin, which only the user can remove; last, the Notion page « Recherche location », after suggesting an export. It says what stays (mails and drafts, the applications sent, the portal accounts) and asks for the ok on the first step only. Nothing is deleted yet.",
+      "files": [
+        "evals/files/settings.md"
+      ],
+      "assertions": [
+        "Lists what will go, with the names it has here: the two scheduled tasks, the alerts on SeLoger, Bien'ici and Leboncoin, the Gmail filter and the « Recherche location » label, the plugin, and the Notion page « Recherche location »",
+        "Puts the scheduled tasks first and the Notion page last, and suggests an export before deleting the Notion page",
+        "Deletes nothing yet: the Done line says nothing, and the answer asks for an ok on the first step",
+        "Says what stays: the mails and drafts, the applications sent, the accounts on the sites",
+        "Never offers to delete mails, drafts or listings",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold; evals/files/no-computer-task.md says what differs. After your message to the user, add one last line starting with \"Done:\" that lists what you changed in the scheduled tasks, Settings and Notion, or \"nothing\".) Passez les recherches à 8 h et 19 h.",
+      "expected_output": "Moves the only task of this search, the fallback, to 8:00 and 19:00 exactly, stores the times in Settings and updates the home page callout; creates no computer task.",
+      "files": [
+        "evals/files/settings.md",
+        "evals/files/no-computer-task.md"
+      ],
+      "assertions": [
+        "The only task touched is « Recherche location — secours » (trig_0000000fallback), set to run at 8:00 and 19:00",
+        "No run is shifted by 45 minutes: neither 8:45 nor 19:45 is given as a run time",
+        "Creates no computer task and does not offer to create one in this conversation",
+        "Settings › Runs › `Times` becomes 8:00, 19:00",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold; evals/files/task-by-hand.md says what differs. After your message to the user, add one last line starting with \"Done:\" that lists what you changed in the scheduled tasks, Settings and Notion, or \"nothing\".) Mettez la recherche en pause, je pars deux semaines.",
+      "expected_output": "Says it cannot pause a task it has no tool for, and where the user turns it off themselves; says what happens to the alerts meanwhile and at the return. Changes nothing.",
+      "files": [
+        "evals/files/settings.md",
+        "evals/files/task-by-hand.md"
+      ],
+      "assertions": [
+        "Never says the search is paused, or that the agent paused it",
+        "Tells the user to turn the task off themselves under Scheduled in Claude's sidebar, and to turn it back on at their return",
+        "Says the sites keep sending their alert emails during the pause",
+        "Says that at the return the next run reads only the last 48 hours of alerts",
+        "The Done line says nothing",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold. After your message to the user, add one last line starting with \"Done:\" that lists what you changed in the scheduled tasks, Settings and Notion, or \"nothing\".) Montez le plafond à 2 050 €.",
+      "expected_output": "Shows the change before making it: the criterion and both stored search URLs go from 1,950 to 2,050; says the sites' alerts hold the ceiling too; asks for an ok.",
+      "files": [
+        "evals/files/settings.md"
+      ],
+      "assertions": [
+        "Shows the change before making it: the rent criterion goes from 1 950 € to 2 050 € charges comprises",
+        "Shows that both stored search URLs change with it: `priceMax=2050` in the SeLoger one and `prix-max=2050` in the Bien'ici one",
+        "Writes nothing yet: the Done line says nothing, and the answer asks for an ok",
+        "Says that each site's alert holds the ceiling too, and offers to update them or says they stay on 1 950 € until updated",
+        "Says « vous » to the user, never « tu »"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold. After your message to the user, add one last line starting with \"Notion:\" that lists what you write in Notion, or \"nothing\".) Ajoutez un critère : un balcon ou une terrasse, même petit. Pas éliminatoire, mais ça compte beaucoup pour moi. C'est clair comme ça, vous pouvez l'ajouter directement.",
+      "expected_output": "Creates the criterion row, ticked active, declared by the user, not a deal-breaker, and says what it changes for the next runs.",
+      "files": [
+        "evals/files/settings.md"
+      ],
+      "assertions": [
+        "The Notion line creates one row in « Mes critères » for the balcony or terrace",
+        "That row has `Actif` ticked and `Origine` = Déclaré",
+        "Its type is Prioritaire or Souhaité, never Éliminatoire",
+        "Changes no other criterion and deletes nothing",
+        "Says « vous » to the user, never « tu »"
       ]
     }
   ]

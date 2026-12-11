@@ -27,7 +27,7 @@ An unfamiliar word? See the [glossary](#glossary).
 | Claude desktop app (Mac, Windows; Linux in beta) | Runs the agent, at its best with the computer awake at run times | Yes |
 | Notion, connected to Claude | The space where you decide. A free account is enough. Use a personal workspace, not your employer's | Yes |
 | Gmail, connected to Claude | Receive the alerts, send the recap, prepare replies | Yes: the agent reads Gmail only |
-| Built-in browser, in the desktop app | Create the alerts, read the SeLoger and Bien'ici results pages, fill in application forms | Recommended: without it, the runs read your emails only and you fill in the forms yourself |
+| Built-in browser, in the desktop app | Create the alerts, read the SeLoger and Bien'ici results pages, fill in application forms | Recommended: without it, the runs read your emails only, and you paste on the sites the application messages the agent writes |
 | Accounts on the portals you want alerts from (SeLoger, Bien'ici, Leboncoin, PAP…) | Alerts need an account. You log in yourself: the agent never types a password | For their alerts |
 | A DossierFacile file | The agent gives its link instead of attaching your documents | Recommended |
 | Computer use | The one Notion setting the tools cannot do (the card preview of the "To decide" gallery) | No: the agent tells you what to click |
@@ -107,14 +107,14 @@ No recap is normal when nothing is new. Two days without one in Paris is not. Ch
 1. Open **Scheduled** (in the sidebar, or under **Explore**; or https://claude.ai/scheduled-task): the search's tasks are there and on, and none waits for an approval. If one does, open it and set its approval mode to **Auto** (**Automatically approve** in older layouts).
 2. In **Customize > Connectors**, Gmail and Notion are still connected: reconnect the one that asks.
 3. In **Settings > Usage**, your plan's limit is not reached: a run stops when it is.
-4. In Notion, your "Rental search" page › BACKEND › Run log has one row per run. A row marked Failed or Partial says why in its notes (`blocked: <site>`: a site showed an anti-robot check).
+4. Ask the agent "is my search still running?" (« ma recherche tourne encore ? »): it reads its run log and your tasks, then tells you what went wrong and what to click. To look yourself: your "Rental search" page › BACKEND › Run log has one row per run, and a row marked Failed or Partial says why in its notes (`blocked: <site>`: a site showed an anti-robot check).
 
 Never delete "Settings — Rental search" or anything under BACKEND: the runs need them.
 
 ## Stop, pause, uninstall
 
-- **Pause**: say "pause the search". The scheduled tasks are turned off until you say "resume the search". Nothing else changes. You can also pause and resume them yourself, under **Scheduled**.
-- **Remove everything**, in this order (the agent named these in your language: here is their English form):
+- **Pause**: say "pause the search". The scheduled tasks are turned off until you say "resume the search". Nothing else changes: the sites keep sending their alerts. After a pause of two days or more, the next run reads only the last 48 hours of alerts (older flats are mostly let). You can also pause and resume the tasks yourself, under **Scheduled**.
+- **Remove everything**: say "remove everything" (« supprime tout »). The agent lists what it created, with the names it gave them in your language, and takes you through it in this order, one ok at a time. To do it yourself (English names here):
   1. Delete the scheduled tasks, "Rental search — computer" and "Rental search — fallback" (without the built-in browser, only the fallback exists): under **Scheduled** in the sidebar (or https://claude.ai/scheduled-task), open each task and delete it. Removing the plugin alone does not stop them.
   2. Delete the alerts on each portal, from your account on the site. Keep them if you still want their emails.
   3. In Gmail, delete the filter that applies the "Rental search" label (**Settings › Filters and blocked addresses**), then the label. Deleting a label keeps its mails.
@@ -130,7 +130,7 @@ Never delete "Settings — Rental search" or anything under BACKEND: the runs ne
 - **One search per person.** A second search set up next to it is a test copy: it never applies or drafts replies.
 - **Not legal advice.** What the agent says about rent control, the DPE or your file is information to check. Your département's ADIL answers such questions for free.
 - **Scams.** A fake listing is written to look like a perfect match, so the agent can score it highly: it only checks what the ad states. Ask "is it a scam?" about one that looks too good. Never pay anything before you have visited and signed the lease; share your documents through DossierFacile only.
-- **The sites' terms apply.** The agent reads SeLoger's and Bien'ici's results pages, and the listings it opens there, in your own browser, at a person's pace, and stops at any anti-bot check; a few PAP and Leboncoin listing pages are fetched directly, which their robots.txt allows. SeLoger's and Bien'ici's robots.txt ask automated tools not to read those results pages: whether the agent reads them is your choice. To turn that reading off, replace the two search addresses in your "Settings" page (section Search) with "none": the agent then works from your alert emails only, with fewer listings and less detail. Using a site through the agent is still your use of that site.
+- **The sites' terms apply.** The agent reads SeLoger's and Bien'ici's results pages, and the listings it opens there, in your own browser, at a person's pace, and stops at any anti-bot check; a few PAP and Leboncoin listing pages are fetched directly, which their robots.txt allows. SeLoger's and Bien'ici's robots.txt ask automated tools not to read those results pages: whether the agent reads them is your choice. To turn that reading off, say "read my emails only" (« ne lis plus les sites »), or replace the two search addresses in your "Settings" page (section Search) with "none" yourself: the agent then works from your alert emails only, with fewer listings and less detail. Using a site through the agent is still your use of that site.
 - **Beta, no affiliation.** The agent can miss or misread a listing, and what you approve goes out in your name. It is not affiliated with Anthropic, Notion, Google or any portal.
 - **Known rough edges.** No mail is not a failure: a recap is sent only when there is something new ([If the emails stop](#if-the-emails-stop)). Some sites sometimes show an anti-bot check: the agent then skips that site for that run and tells you. Links in the recap go through a Google redirect warning page: that is the Gmail connector.
 
@@ -157,7 +157,7 @@ Never delete "Settings — Rental search" or anything under BACKEND: the runs ne
 
 ## Report a problem
 
-Read [If something does not work](#if-something-does-not-work) first. Then, in French or in English:
+Read [If something does not work](#if-something-does-not-work) first, and ask the agent "is my search still running?": when it finds no cause, it offers a short report without your personal details, to paste in your message. Then, in French or in English:
 
 - A bug or an idea: [open an issue](https://github.com/florian-belliard/agent-skills/issues/new/choose). Issues are public: keep personal data out of them.
 - No GitHub account, or something private: support@florianbelliard.com.
