@@ -14,6 +14,16 @@ Open an issue first and wait for an answer before you write anything: a pull req
 
 By contributing, you agree to release your contribution under the repository's MIT licence.
 
+## Shipping a change
+
+Merging to `main` is shipping: there is no version number, so the scheduled runs of every user who synced use the new text at once, unattended (they send mail and write to Notion). Before a merge that touches a skill:
+
+1. Play the evals of the changed skill: a fresh agent that reads only the skill's files and each fixture, then compare its answer with the assertions. A fix to a behaviour ships with an eval that failed before it.
+2. For a change under `skills/run` or `skills/apply`, do a canary on your own account: `task zip PLUGIN=rental-search`, upload it, and let a test-mode search do one computer run, one fallback run and one "nothing new" pass. Then check that there is exactly one recap per run that found something, that the Run log rows are right and that Gmail's Sent holds nothing else.
+3. Add an entry to the plugin's `CHANGELOG.md`, in user words, and bump `metadata.revision` in `run/SKILL.md` when users should be told.
+
+A change to anything setup stores (a Settings line, a task prompt, a view) keeps the skills reading the older form.
+
 ## Working on the repo
 
 You need [Task](https://taskfile.dev), [Bun](https://bun.sh) 1.2.21 or later and the `claude` CLI (Claude Code).

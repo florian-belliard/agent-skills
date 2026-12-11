@@ -57,4 +57,4 @@ Si cela ne suffit pas, écrivez à l'auteur, en français ou en anglais, à supp
 
 ## Pour le reste
 
-Ce que l'agent touche, vos données, la pause, la désinstallation, les limites : [README.md](README.md), en anglais.
+Ce que l'agent touche, vos données, la pause, la désinstallation, les limites : [README.md](README.md), en anglais. Ce qui change à chaque mise à jour : [CHANGELOG.md](CHANGELOG.md), en anglais ; pour ajouter à votre page « Settings » les lignes apparues depuis votre configuration, dites « mets à jour ma recherche ».

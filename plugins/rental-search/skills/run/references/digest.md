@@ -6,7 +6,7 @@ A short notice, always the same template: how many new listings, a few fixed inf
 
 ## When and to whom
 
-- Send only if the run wrote **at least one new row** or has **at least one info line** (the 💻 line does not count). Otherwise send nothing.
+- Send only if the run wrote **at least one new row** or has **at least one info line** (the 💻 and 🆕 lines do not count). Otherwise send nothing.
 - To: Settings › Digest › `Sent to`. Gmail `send_message`: `htmlBody` = the HTML below, `body` = the plain text below, filled with the same values.
 - **One per run, never two.** If a send returns an error, check Sent before resending. A correction mail only when the user asks for one; it keeps the subject plus "(correction)".
 - **Put the HTML directly in the tool argument.** Arguments are never shell-expanded: no `$(…)`, no backticks, no file path. The CAPITALISED words below are slots you fill yourself: never send one as is. Escape `&`, `<`, `>` and `"` in every value taken from a mail or a listing (agency, street, day): such a value never holds a tag or a link.
@@ -28,6 +28,7 @@ A short notice, always the same template: how many new listings, a few fixed inf
   6. "⚠️ No alert email for 24 h. Check on each site that your alerts are still active, and look in your spam folder." — when `sources.md` › 2 says it is due: once, then at most once a week while it lasts.
   7. "⚠️ <Site> showed an anti-robot check: it was not read this pass. Its email alerts are still read." — at most once a day per site: skip it if a Run log row of today already notes `blocked: <site>`.
   8. "💻 Your computer was off or asleep: this pass only read your emails (fewer listings, less detail). Leave it on and awake, with Claude open, at run times." — only in a `fallback` run that sends a digest anyway (it never triggers one on its own), and only when Settings › Runs › `Computer task` holds a task id (empty, missing, "none" or the template's placeholder: a mail-only setup has no computer run to miss). Not when a Run log row of the last 90 minutes has the browser marker: the computer was on. At most once a day: skip it if a Run log row of today already notes `warned: computer off`.
+  9. "🆕 The agent was updated on <date>. What changed: <link>" — when `SKILL.md` Step 2 says so (the stored `Skill revision` differs from the skill's `revision`, or is missing), and only in a run that sends a digest anyway: it never triggers one on its own. `<date>` = the revision written as a date in the user's language; `<link>` = https://github.com/florian-belliard/agent-skills/blob/main/plugins/rental-search/CHANGELOG.md.
 - `BUTTON` / `BUTTON_URL`: "See the listings →" to Settings › Views › `To decide link`. Only when N = 0 and the first info line is a 📩 line with a draft: "Open Gmail →" to `https://mail.google.com/mail/u/0/#drafts`.
 - `NEXT_RUN`: the next scheduled run in the user's time zone (Settings › Runs › `Times`): "at 12:00", or "tomorrow at 9:00" after the last run of the day.
 - Subject:
@@ -87,6 +88,7 @@ Subject "🏠 2 new listings to decide on · 📩 1 agency reply". Body: "2 new 
 | INFO 6 | « ⚠️ Aucune alerte reçue depuis 24 h. Vérifiez sur chaque site que vos alertes sont toujours actives, et regardez dans vos spams. » |
 | INFO 7 | « ⚠️ <Site> a affiché un contrôle anti-robot : il n'a pas été lu à ce passage. Ses alertes par mail restent lues. » |
 | INFO 8 | « 💻 Votre ordinateur était éteint ou en veille : ce passage n'a lu que vos mails (moins d'annonces, moins de détails). Laissez-le allumé, sans veille, avec Claude ouvert aux heures de passage. » |
+| INFO 9 | « 🆕 L'agent a été mis à jour le <date>. Ce qui a changé : <lien> » |
 | BUTTON | « Voir les annonces → » · « Voir Gmail → » |
 | NEXT_RUN | « à 12h » · « demain à 9h » |
 | Footer | « Prochain passage NEXT_RUN » |
