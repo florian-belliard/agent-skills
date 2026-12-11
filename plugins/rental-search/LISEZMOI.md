@@ -42,11 +42,11 @@ Sur votre ordinateur :
 
 ## Ce qui se passe ensuite
 
-Claude vous présente l'agent et propose de commencer par vos critères. La configuration compte sept étapes : présentation, critères, dossier et message de candidature, espace Notion, alertes, horaires des passages, puis une première recherche en direct. Si vous fermez la fenêtre, redites la même phrase dans une nouvelle conversation : une fois Notion connecté, l'agent reprend où vous vous étiez arrêté.
+Claude vous présente l'agent, vous dit ce qui est prêt et ce qui manque, et propose de commencer par vos critères ; si Notion n'est pas encore connecté, il vous demande d'abord si vous avez déjà configuré l'agent. La configuration compte sept étapes : présentation, critères, dossier et message de candidature, espace Notion, alertes, horaires des passages, puis une première recherche en direct. Si vous fermez la fenêtre, redites la même phrase dans une nouvelle conversation : une fois Notion connecté, l'agent reprend où vous vous étiez arrêté.
 
 C'est réussi quand vous avez votre page de recherche dans Notion, un premier récapitulatif dans votre boîte mail, et les tâches de la recherche sous **Scheduled** dans la barre latérale.
 
-Ensuite, aux heures de passage, gardez l'ordinateur allumé et sans veille, avec l'app Claude ouverte : c'est là que l'agent fait son meilleur travail. Ordinateur éteint ou en veille, un passage de secours lit seulement vos mails, depuis le cloud. Chaque passage compte dans l'usage de votre abonnement : avec Pro, les quatre passages par jour par défaut peuvent en prendre une grande part. Choisissez-en moins pendant la configuration, ou plus tard.
+Ensuite, aux heures de passage, gardez l'ordinateur allumé et sans veille, avec l'app Claude ouverte : c'est là que l'agent fait son meilleur travail. Ordinateur éteint ou en veille, un passage de secours lit seulement vos mails, depuis le cloud. Chaque passage compte dans l'usage de votre abonnement : la configuration vous demande lequel vous avez et propose deux passages par jour avec Pro (9 h et 18 h), quatre avec Max et au-delà (9 h, 12 h, 15 h et 18 h). Vous pouvez choisir d'autres horaires à ce moment-là, ou plus tard.
 
 ## En cas de problème
 

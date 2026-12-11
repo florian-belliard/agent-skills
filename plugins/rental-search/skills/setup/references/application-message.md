@@ -6,7 +6,9 @@ Goal: when a listing appears, the person can apply in one sentence. That needs t
 
 ## Questions, one at a time
 
-1. "Are you looking alone, as a couple, or for a flatshare?"
+Before question 1, say once: "I'll note your answers in your own Notion, on a page you can edit or empty at any time, so I don't ask twice. Tell me if there is anything you'd rather I not write down." What they name stays in this conversation only, and `apply` asks for it each time.
+
+1. "Are you applying alone, as a couple, or as a group renting the whole flat together?"
 2. "What's your work situation (and the other person's, if there is one)? Permanent contract, civil servant, self-employed, student… Still in a probation period?"
 3. "Is the household's net income at least 3 times the rent you're aiming for?" Accept yes / no / roughly. **Do not ask for the amount.** If they volunteer it, ask whether they want it written in their applications before storing it.
 4. "Do you have one or more guarantors? In France? Have you thought of Visale (free) or a paid guarantee like GarantMe?"
@@ -16,7 +18,7 @@ Goal: when a listing appears, the person can apply in one sentence. That needs t
 6. "When are you free for visits?" (e.g. "evenings and weekends", "at very short notice")
 7. **Contact details for applications:**
    "To fill in forms for you, I need: first name, last name, the email where you want to receive replies, and your phone if you want it to appear. I only use them in applications you approve."
-   - Suggest their main email for applications, not the alerts alias created at step 5: replies from agencies must not drown in alerts.
+   - Suggest the address of the Gmail they connect to Claude, in its plain form, not the alerts alias of step 5 (replies would drown in alerts). If they want another address (Outlook, Orange, iCloud, work…), say once: "I only see replies that arrive in the Gmail connected to Claude. With this address your applications still go out, but I won't spot the agencies' replies or prepare answers, unless that mailbox forwards its mail automatically to your Gmail. Which address shall I use?" Store what they choose.
    - Phone is optional. Ask explicitly: "Shall I put your number in the forms that ask for it?"
 
 ## Write the message
@@ -48,7 +50,7 @@ Show it (with its translation if needed), ask "Shall I change anything?", iterat
 
 ## Store it
 
-Until step 4, keep the approved message and fields in Settings › Message draft. Also write the application email in Settings › Search › `Application email`, and the query `run` uses to find agencies' replies in `Human mail query`: the template from `settings-page.md` › Search with that email filled in (the sites' domains are filled in at step 5.1). Test mode: copy both from the existing search if it has a Settings page.
+Until step 4, keep the approved message and fields in Settings › Message draft. Also write their first and last name in Settings › User › `Name`, the application email in Settings › Search › `Application email`, and the query `run` uses to find agencies' replies in `Human mail query`: the template from `settings-page.md` › Search with that email filled in (the sites' domains are filled in at step 5.1). Test mode: copy them from the existing search if it has a Settings page.
 
 At step 4, create the page "My application" under the home page: icon `icons/send_brown`, no cover, title in the user's language. Section titles in the user's language: `apply` finds the sections by position and meaning, in whatever language they are. Exactly this content, in Notion-flavoured Markdown, texts in the user's language; the headings are H2:
 

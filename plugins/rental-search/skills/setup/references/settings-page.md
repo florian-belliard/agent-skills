@@ -14,14 +14,15 @@ Created at the very start of the setup (title gets " (test)" in test mode), fill
 
 ## User
 - Language = …
+- Name = … (first and last name: it signs the reply drafts)
 - Application language = French
 - Time zone = Europe/Paris
 
 ## Criteria draft
-(removed once the Criteria database is filled)
+(cleared when step 4 is ticked)
 
 ## Message draft
-(removed once "My application" exists)
+(cleared when step 4 is ticked)
 
 ## Workspace
 - Home page = <page URL>
@@ -54,7 +55,7 @@ Created at the very start of the setup (title gets " (test)" in test mode), fill
 - Alert address = …
 - Application email = …
 - Gmail query = (deliveredto:<alias> OR to:<alias> OR label:"Rental search")
-- Human mail query = (to:<application email> -from:(noreply OR no-reply OR alerte OR alertes OR newsletter OR notification) (visite OR dossier OR candidature OR appartement OR logement OR annonce)) OR (from:(<picked domains, joined with OR>) subject:(message OR répondu OR écrit))
+- Human mail query = (to:<application email> -in:sent -from:(noreply OR no-reply OR alerte OR alertes OR newsletter OR notification) (visite OR dossier OR candidature OR appartement OR logement OR annonce)) OR (from:(<picked domains, joined with OR>) subject:(message OR répondu OR écrit))
 - Sites followed = …
 - SeLoger search URL = …
 - Bien'ici search URL = …
@@ -63,15 +64,18 @@ Created at the very start of the setup (title gets " (test)" in test mode), fill
 ## Digest
 - Sent to = <email>
 - Test mode = no
-- Texts = (only if `run/references/digest.md` has no version in the user's language: the fixed translation of the digest texts, written at step 6)
+- Texts = (only if `../run/references/digest.md` has no version in the user's language: the fixed translation of the digest texts, written at step 6)
 
 ## Runs
 - Times = …
-- Computer task = <trigger id>
+- Computer task = <trigger id, or "none" (no built-in browser, or tasks made by hand)>
 - Fallback task = <trigger id>
 
 ## Upkeep
 - Last rules check = <date>
+- Rules learned = (none)
+- Rules notes = (none)
+- Silent alerts warned = (never)
 ~~~
 
-Write the Schema block in full at step 4 (every key and option of the Listings, Criteria and Run log tables in `notion-workspace.md`), never with "...". The Gmail queries carry **no time window**: `run` adds its own `after:` (a day). In `Human mail query`, the relayed-messages clause (`from:(…) subject:(…)`) lists only the sender domains of the sites picked at step 5.1 (`alerts-in-browser.md` › 5.1).
+The Upkeep lines are `run`'s: write them as above at setup. Write the Schema block in full at step 4 (every key and option of the Listings, Criteria and Run log tables in `notion-workspace.md`), never with "...". The Gmail queries carry **no time window**: `run` adds its own `after:` (a day). In `Human mail query`, the relayed-messages clause (`from:(…) subject:(…)`) lists only the sender domains of the sites picked at step 5.1 (`alerts-in-browser.md` › 5.1).
