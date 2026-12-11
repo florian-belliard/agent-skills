@@ -13,7 +13,7 @@ Read, then answer in plain words: what happened, since when, the one thing to do
 | No row since the last time in `Times` (plus the fallback's 45 minutes) | The runs did not start. Under **Scheduled** (sidebar, or under **Explore**): both tasks there and on? Paused: offer to resume. Waiting for an approval: open it, approval mode **Auto** ("Automatically approve" in older layouts). Missing: offer to recreate it (`../setup/references/scheduling.md`). Else: the plan's usage limit (**Settings > Usage**), or a Notion or Gmail tool set to ask each time. A computer that is off does not stop the cloud fallback. |
 | Failed or Partial rows | Their Notes say why. `mail: not read`: Gmail could not be read; reconnect it in **Customize > Connectors**. `browser: missing`: the computer run had no built-in browser. `blocked: <site>`: an anti-robot check; its alert mails are still read. `view missing: <label>`: a Notion view was deleted; the runs go on. "SQL quota reached": Notion's allowance; the run went on. `extractor: 0 cards on <site>`: the site changed its page; report it (below). |
 | "Nothing new" rows | Nothing came in: normal; no recap is sent then. |
-| OK rows with New = 0 | All listings broke a deal-breaker: give the "dropped on …" counts, offer to loosen one. |
+| OK rows with New = 0 | The Notes say which: "duplicate of …", flats already in Notion, normal; "dropped on …", listings that broke a deal-breaker: give the counts, offer to loosen one. |
 | `emails read: 0` for a day or more, or that search finds nothing | Alert mails stopped: check Gmail's spam folder (the agent cannot read it), and that each alert still exists on its site. |
 | `left for next run: N`, `mail window capped at 3 days`, `skipped: alerts older than 48 h` | Normal: more listings than one run opens, or old mails after a pause. |
 | `warned: computer off` | The computer was off or asleep at run time: that run read the emails only. |
@@ -26,7 +26,7 @@ Unless they said remove or delete, ask whether a pause is enough. Read Settings 
 
 1. Both scheduled tasks (left behind, they fail at every run and use the plan): delete them by their ids in Settings › Runs; no id, or no tool that deletes: disable what you can and ask them to delete them under **Scheduled**.
 2. The alert on each site of `Sites followed`: in the browser, or from their account on the site.
-3. The Gmail filter, theirs to delete (in Gmail: gear › See all settings › Filters and Blocked Addresses), then the label named in `Gmail query` (`delete_label`: its mails stay).
+3. The Gmail filter, theirs to delete (in Gmail: gear › See all settings › Filters and Blocked Addresses), then the label named in `Gmail query` (`delete_label`: its mails stay; no such tool: they delete it in Gmail).
 4. The plugin, only they can: **Customize > Plugins** › `rental-search` › its menu › **Remove**.
 5. Last, the "Rental search" page in Notion, with its databases, My application and Settings: suggest an export first. No tool to delete it: they do it in Notion.
 

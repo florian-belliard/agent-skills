@@ -38,7 +38,7 @@ Everything before the ok you do yourself: finding the listing, writing the messa
 
 ### 2. Find the listings
 
-The user may name them by street, area, link, Notion card, or recency ("the last one", "the two from this morning" → the most recent rows by `added_on`, as the "Recent listings" view shows them). Match on `address`, `location`, `area` and `link` (a title alone does not identify a flat). Ambiguous: list the candidates and ask which. A link that matches no row (a flat they found themselves): apply all the same; after sending, create its row with what the page states (title, `link`, `source`, rent, surface, `area`), icon `icons/search_brown`, recorded as in step 5, `decision` empty. Recap the list before working: "Preparing: 1. T2 rue Daguerre (14th), 2. T2 Convention (15th)."
+The user may name them by street, area, link, Notion card, or recency ("the last one", "the two from this morning" → the most recent rows by `added_on`, as the "Recent listings" view shows them). Match on `address`, `location`, `area` and `link` (a title alone does not identify a flat). Ambiguous: list the candidates and ask which. A link that matches no row (a flat they found themselves): apply all the same; after sending, create its row with what the page states (title, `link`, `source`, rent, surface, `area`, `address`, and `fingerprint` as `../run/references/dedup-and-scoring.md` builds it), icon `icons/search_brown`, recorded as in step 5, `decision` empty. Recap the list before working: "Preparing: 1. T2 rue Daguerre (14th), 2. T2 Convention (15th)."
 
 ### 3. For each listing, in the built-in browser
 
@@ -47,7 +47,7 @@ The user may name them by street, area, link, Notion card, or recency ("the last
 3. **Needs an account and they are not logged in**: "Log in to <site> (or create your account) in the browser panel, then tell me 'done'." Never type a password, never fill a sign-up form, never create an account. Cookie banners: the most privacy-preserving choice.
 4. **Write the message**: My message, with only the first line adapted to this listing: the street or area and one concrete thing from the ad that matches their criteria (a balcony, the floor, the light). Never invent a fact about the flat or about them. Respect the site's character limit.
 5. **Read the form, type nothing into it yet.** Note its fields and its site (the host in the address bar). You fill only saved fields; a field not in My application: `references/contact-channels.md` › A field that is not saved. Newsletters and partner offers: you will untick them. A mandatory « j'accepte les conditions » box is an acceptance: include it in what they approve.
-6. **Email channel**: prepare the mail as a Gmail draft now: a draft already addressed to that agency (`list_drafts` with `query: to:<address>`) is reused with `update_draft`, otherwise `create_draft` (test mode: in the conversation only).
+6. **Email channel**: prepare the mail as a Gmail draft now, as `references/contact-channels.md` says: a new draft, unless this listing's own application is already in Gmail (test mode: in the conversation only).
 
 ### 4. One recap, one decision
 
