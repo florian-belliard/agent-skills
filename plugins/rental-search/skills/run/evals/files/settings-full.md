@@ -46,6 +46,7 @@ The French names of `../../../setup/references/notion-workspace.md` (FR column),
 - Rules learned = (none)
 - Rules notes = (none)
 - Silent alerts warned = (never)
+- Skill revision = 2026-12-11
 
 ## Active criteria ("My criteria" view)
 | Critère | Type | Poids | Détail |

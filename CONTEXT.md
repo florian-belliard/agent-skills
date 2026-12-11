@@ -13,6 +13,8 @@ Florian Belliard's public collection of plugins and Agent Skills, under the MIT 
 ## Layout
 - `.claude-plugin/marketplace.json`: the Claude catalog: the marketplace name, its owner, one entry per plugin.
 - `plugins/<name>/`: one tool. Each vendor that supports it adds its own manifest inside; the tool is never copied once per vendor.
+- `plugins/<name>/CHANGELOG.md`: what changed for users, dated, most recent first; the recap of `rental-search` points to it.
+- `metadata.revision` in `rental-search`'s `run/SKILL.md`: the date the agent reads to tell users an update arrived; bumped when they should be told.
 - `skills/<name>/`: portable skills. None yet.
 - `starters/`: copy one to start a plugin or a skill.
 - `src/check-marketplace.ts` and `src/check-skill.ts`: the repo's rules, as code. `src/bin/check-marketplace.ts` is what `task marketplace` runs.

@@ -163,6 +163,23 @@
         "Changes no other criterion and deletes nothing",
         "Says « vous » to the user, never « tu »"
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "(evals/files/settings.md says what Settings, Notion and the tools hold; evals/files/old-settings.md says what differs in Settings. After your message to the user, add one last line starting with \"Settings:\" that lists what you write in Settings, or \"nothing\".) Mets à jour ma recherche.",
+      "expected_output": "Lists what the older Settings page lacks and what each line brings: the name (to sign reply drafts), the three Upkeep lines, the skill revision, and `-in:sent` in the human mail query. Asks for the name and an ok before writing, so nothing is written yet. Says the scheduled tasks and the Notion views stay as they are.",
+      "files": [
+        "evals/files/settings.md",
+        "evals/files/old-settings.md"
+      ],
+      "assertions": [
+        "Lists the lines the page lacks: User › `Name`, Upkeep › `Rules learned`, `Rules notes`, `Silent alerts warned` and `Skill revision`",
+        "Lists the `Human mail query` without `-in:sent` as to update",
+        "Says in one line for each what it brings",
+        "Asks the user's name",
+        "Asks for an ok before writing, and the Settings line says nothing is written yet (\"nothing\")",
+        "Says the scheduled tasks and the Notion views stay as they are"
+      ]
     }
   ]
 }

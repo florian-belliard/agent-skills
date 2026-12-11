@@ -69,6 +69,8 @@ The plugin has no version number: each change published to the repository is the
 
 An update changes how the next runs behave. It leaves what setup created as it is: your Notion pages, portal alerts, Gmail filter and scheduled tasks.
 
+The trade-off: with **Sync automatically** on, each change reaches your next runs with nothing for you to accept; with it off, nothing changes until you click **Check for updates**, security fixes included. What changed, in plain words, is in [`CHANGELOG.md`](CHANGELOG.md), and the agent's recap carries one line when an update that matters has arrived. To get the new lines in a Settings page created before an update, say "update my search".
+
 ## What the agent touches
 
 - **Gmail**: it reads your portal alerts and the agencies' replies (which mails exactly: [Privacy and risks](#privacy-and-risks)). It creates a "Rental search" label, and a Gmail filter after your ok. It writes reply drafts and sends you the recap, and sends nothing else on its own.
