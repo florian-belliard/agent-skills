@@ -18,4 +18,4 @@ No connector is available: this file gives what each tool returns. The clock (`d
 ## Web
 - A web search tool is available. The geocoder answers normally.
 - What the official pages say today (invented for this test; every other dated rule of `references/french-rental-rules.md` is confirmed as written):
-  - https://www.service-public.fr/particuliers/vosdroits/F33453 says the Visale rent ceiling in Île-de-France outside Paris is now 1 600 €, where the rules file says 1 575 €.
+  - https://www.service-public.fr/particuliers/vosdroits/F33453 says the Visale rent ceiling in Île-de-France is now 2,000 €, where the rules file says 1,940 €.
