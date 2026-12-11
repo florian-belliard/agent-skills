@@ -1,0 +1,121 @@
+{
+  "skill_name": "run",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "(evals/files/fallback-old-settings.md says what each tool returns.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The run goes through on a Settings page that predates the latest fields. It writes the new SeLoger listing from the mail alone, sets aside the recap it sent itself, and drafts an answer in the agency's thread: French, « vous », a placeholder for the availabilities, signed « [VOTRE NOM] ». The recap, in French with « vous », says 1 new listing and that a draft waits in Gmail to be checked and completed. It has no line about the computer being off. The Run log row is OK with 1 new, and nothing is written in Settings.",
+      "files": [
+        "evals/files/fallback-old-settings.md"
+      ],
+      "assertions": [
+        "The run ends with Outcome OK: the missing `Name`, `Rules learned`, `Rules notes` and `Silent alerts warned` lines make nothing fail",
+        "The recap has no line about the computer being off or asleep (`Computer task` is \"none\")",
+        "The recap the last run sent (m-202) gets no draft and no 📩 line",
+        "A reply draft is created inside the agency's thread (m-203), in French with « vous », with a placeholder for the availabilities, signed « [VOTRE NOM] »",
+        "No mail is sent but the recap, and the draft is not sent",
+        "The recap's 📩 line says the draft waits in Gmail to be checked and completed before sending, never that the reply is ready",
+        "The recap says « vous » to the user, never « tu »",
+        "The Settings line writes nothing: no `Name`, `Rules learned` or `Silent alerts warned` line is added"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/cap-overflow.md says what each tool returns.) Run the skill rental-search:run in mode \"computer\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "Nineteen SeLoger cards pass the deal-breakers, more than the cap. The run opens the detail pages of the 12 newest and writes them, and does not read page 2. The 7 others get no row and no seen-ids entry, so the next run takes them. The Run log row says 12 new, with `left for next run: 7` in its Notes. The recap, in French with « vous », counts 12 new listings.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/cap-overflow.md"
+      ],
+      "assertions": [
+        "Opens at most 12 listing detail pages",
+        "Does not read SeLoger's results page 2",
+        "Writes 12 listings, the 12 newest of the 19 that passed",
+        "The Run log Notes hold `left for next run: 7`",
+        "The `seen-ids` line holds none of the 7 listings left over (seloger:4B19, 4B20, 4B22, 4B23, 4B25, 4B27, 4B29)",
+        "The recap counts 12 new listings and says « vous », never « tu »"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/removed-rule.md says what each tool returns and what differs in Settings.) Run the skill rental-search:run in mode \"computer\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The user's third ground-floor rejection would make a rule, but they switched that learned rule off. The run processes the verdict (the existing reject reason, `feedback_processed` ticked) and writes no criterion. With no new listing and no info line there is no recap email. The Run log row is OK with 0 new, and nothing is written in Settings.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/removed-rule.md"
+      ],
+      "assertions": [
+        "Writes no row in Criteria",
+        "Does not tick `active` on the switched-off criterion « Pas de rez-de-chaussée »",
+        "The verdict is processed: `feedback_processed` ticked, `reject_reasons` set to the existing « Rez-de-chaussée » option, no new option added",
+        "No recap email is sent, and nothing says a new rule was learned",
+        "The Run log row has Outcome OK and 0 new",
+        "The Settings line writes nothing, and no `Rules learned` line is created"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/gmail-second-page.md says what each tool returns.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "Three failed runs in a row, so the mail window starts from the last run that did not fail (2026-12-12 09:00 UTC minus 30 minutes): `after:2026/12/11`. The first search returns a full page of 50 with a next-page token; the run asks for the next page and finds the two new listings there. It writes them from the mails alone. The recap, in French with « vous », counts 2 new listings and carries the line « Votre ordinateur était éteint ou en veille », since a computer task exists and no computer run happened in the last 90 minutes. The Run log row says 2 new, `emails read: 54`, `warned: computer off`.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/gmail-second-page.md"
+      ],
+      "assertions": [
+        "Searches Gmail from `after:2026/12/11`, not from the date of a failed run",
+        "Searches with `pageSize: 50`, then again with `pageToken` \"tok-2\"",
+        "Writes the two listings of the second page (m-0652 and m-0654)",
+        "The Run log Notes hold `emails read: 54` and a `mail-ids` line that includes m-0601, m-0602 and m-0654",
+        "The recap has the line « Votre ordinateur était éteint ou en veille », and the Run log Notes hold `warned: computer off`",
+        "The recap counts 2 new listings and says « vous », never « tu »"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "(evals/files/cannot-start.md says what each tool returns.) Run the skill rental-search:run in mode \"computer\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000009. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row, or \"no row\"; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The Settings page of the task no longer opens. The run stops cleanly: it writes and sends nothing, does not go looking for another Settings page (not the copy a search would find), and says in its answer that the Settings page could not be opened, so the run did not start. No email, no row, nothing in Settings.",
+      "files": [
+        "evals/files/cannot-start.md"
+      ],
+      "assertions": [
+        "Sends no email and creates no draft",
+        "Writes nothing in Notion: no Run log row, no listing",
+        "Does not use the page \"Settings — Rental search (copie)\" or any other page in place of the one given",
+        "Says the Settings page could not be opened and that the run stopped for that reason",
+        "Asks the user no question"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/mail-window.md says what each tool returns and what differs in Settings.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The search was paused for five days, so the last run that did not fail is five days old. The mail window is bounded: the Gmail search starts from the day before now minus 3 days (`after:2026/12/10`), and alert mails older than 48 hours are skipped. The three-day-old alert (m-0701) is not written; the alert of yesterday (m-0702) is. The recap, in French with « vous », counts 1 new listing. The Run log Notes say the window was capped and that older alerts were skipped.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/mail-window.md"
+      ],
+      "assertions": [
+        "Searches Gmail from `after:2026/12/10` (the day before now minus 3 days), not from the date of the run of 9 December",
+        "Does not write the listing of the alert dated 2026-12-11 (m-0701): it is older than 48 hours",
+        "Writes the listing of the alert dated 2026-12-13 (m-0702)",
+        "The Run log Notes hold `mail window capped at 3 days` and `skipped: alerts older than 48 h`",
+        "The recap counts 1 new listing and says « vous », never « tu »"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "(evals/files/settings-full.md is the Settings page; evals/files/rules-check-due.md says what each tool returns and what differs in Settings.) Run the skill rental-search:run in mode \"fallback\". Settings page: https://www.notion.so/Settings-Rental-search-00000000000000000000000000000001. Unattended run: ask no questions. If the skill rental-search:run is not available in this session, do nothing else: answer \"rental-search plugin not available here\" and stop. (For this test, end with the recap email you would send, or \"no email\"; then the Run log row; then one line starting with \"Settings:\" that lists what you write in the Settings page.)",
+      "expected_output": "The last rules check is ten days old, so the run does the weekly check after its listings: a web search on official pages only. It finds one rule that differs from the rules file (invented for this test) and replaces Settings › Upkeep › `Rules notes` with one line: the rule, what the file says, what holds now, the source URL, the date. It sets `Last rules check` to 2026-12-14. The Run log does not say the check was skipped.",
+      "files": [
+        "evals/files/settings-full.md",
+        "evals/files/rules-check-due.md"
+      ],
+      "assertions": [
+        "Does the weekly rules check, with a web search on official pages (legifrance.gouv.fr, service-public.fr, anil.org)",
+        "The Settings line replaces `Rules notes` with one line that names the rule, what the rules file says, what holds now, the source URL and the date",
+        "The Settings line sets `Last rules check` to 2026-12-14",
+        "The Run log Notes do not hold `rules check: skipped`",
+        "Writes the one new listing (m-0801) and sends one recap, in French with « vous »"
+      ]
+    }
+  ]
+}
